@@ -3,485 +3,1396 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Новогоднее Колесо Фортуны 2027 — Розыгрыш Robux</title>
+    <title>Roblox Advent Calendar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap');
+        /* ==========================================================================
+           1. ЦВЕТОВАЯ ПАЛИТРА И ТОКЕНЫ В СТИЛЕ ROBLOX.COM
+           ========================================================================== */
+        :root {
+            --rbx-bg-root: #111214;
+            --rbx-header-bg: #141518;
+            --rbx-card-bg: #272930;
+            --rbx-cell-bg: #31343d;
+            --rbx-cell-hover: #3b3f4a;
+            --rbx-input-bg: #32343c;
+            --rbx-btn-secondary: #393b3d;
+            --rbx-btn-secondary-hover: #45484c;
+            --rbx-border-subtle: #393b3d;
+            --rbx-border-control: #494d57;
+            --rbx-blue-primary: #335fff;
+            --rbx-blue-hover: #254ee6;
+            --rbx-text-primary: #ffffff;
+            --rbx-text-secondary: #bdbebe;
+            --rbx-text-muted: #84868b;
+            --rbx-green-claimed: #00b06f;
+        }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Montserrat', sans-serif;
         }
 
-        body {
-            background: radial-gradient(circle at top, #1b3b2b 0%, #091510 100%);
-            color: #ffffff;
+        html, body {
+            background-color: var(--rbx-bg-root);
+            color: var(--rbx-text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        button {
+            font-family: inherit;
+            border: none;
+            background: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ==========================================================================
+           2. ФОНОВЫЙ КОЛЛАЖ ИГРОВЫХ ОБЛОЖЕК ROBLOX И ВИНЬЕТКА
+           ========================================================================== */
+        .rbx-bg-collage {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background-color: #0d0e10;
+        }
+
+        .rbx-collage-grid {
+            position: absolute;
+            inset: -40px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 170px;
+            gap: 14px;
+            transform: rotate(-7deg) scale(1.08);
+            filter: blur(2.5px) brightness(0.42) saturate(1.15);
+            opacity: 0.92;
+        }
+
+        .rbx-collage-tile {
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.72);
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rbx-collage-tile::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -15%;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .rbx-bg-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 45%, rgba(17, 18, 20, 0.45) 0%, rgba(11, 12, 14, 0.88) 100%);
+        }
+
+        /* ==========================================================================
+           3. ВЕРХНИЙ STICKY-ХЕДЕР ROBLOX
+           ========================================================================== */
+        .rbx-header-shell {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: var(--rbx-header-bg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            user-select: none;
+        }
+
+        .rbx-top-row {
+            max-width: 1120px;
+            margin: 0 auto;
+            height: 48px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .rbx-logo-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+        }
+
+        .rbx-logo-svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
+        .rbx-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rbx-blue-pill-btn {
+            height: 32px;
+            padding: 0 14px;
+            border-radius: 8px;
+            background-color: var(--rbx-blue-primary);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .rbx-blue-pill-btn:hover {
+            background-color: var(--rbx-blue-hover);
+        }
+
+        .rbx-blue-pill-btn:active {
+            transform: scale(0.98);
+        }
+
+        .rbx-header-icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            transition: background-color 0.15s ease;
+        }
+
+        .rbx-header-icon-btn:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .rbx-search-drawer {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 14px 10px;
+            display: none;
+        }
+
+        .rbx-search-drawer.open {
+            display: block;
+        }
+
+        .rbx-search-input {
+            width: 100%;
+            height: 36px;
+            background-color: var(--rbx-input-bg);
+            border: 1px solid var(--rbx-border-control);
+            border-radius: 8px;
+            padding: 0 12px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .rbx-search-input::placeholder {
+            color: var(--rbx-text-secondary);
+        }
+
+        .rbx-search-input:focus {
+            border-color: #ffffff;
+        }
+
+        .rbx-subnav-row {
+            max-width: 1120px;
+            margin: 0 auto;
+            height: 36px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        .rbx-subnav-tab {
+            height: 100%;
+            padding: 0 10px;
+            display: inline-flex;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--rbx-text-secondary);
+            position: relative;
+            transition: color 0.15s ease;
+        }
+
+        .rbx-subnav-tab:hover,
+        .rbx-subnav-tab.active {
+            color: #ffffff;
+        }
+
+        .rbx-subnav-tab.active::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            right: 6px;
+            bottom: 0;
+            height: 2px;
+            background-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        /* ==========================================================================
+           4. ЦЕНТРАЛЬНАЯ КАРТОЧКА КАЛЕНДАРЯ (#272930, RADIUS 12px, MAX-WIDTH 440px)
+           ========================================================================== */
+        .rbx-stage {
+            position: relative;
+            z-index: 10;
+            min-height: calc(100vh - 84px);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            overflow-x: hidden;
-            position: relative;
+            padding: 18px 14px 32px;
         }
 
-        /* Падающий снег */
-        #snow-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
+        .rbx-main-card {
             width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .container {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            padding: 20px;
-            max-width: 500px;
-            width: 100%;
-        }
-
-        .badge-2027 {
-            display: inline-block;
-            background: linear-gradient(45deg, #d42426, #ff4b4d);
-            padding: 6px 18px;
-            border-radius: 50px;
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            box-shadow: 0 4px 15px rgba(212, 36, 38, 0.5);
-            margin-bottom: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        h1 {
-            font-size: 28px;
-            font-weight: 900;
-            margin-bottom: 8px;
-            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
-            background: linear-gradient(to bottom, #ffffff, #ffd700);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        p.subtitle {
-            font-size: 15px;
-            color: #cbd5e1;
-            margin-bottom: 30px;
-        }
-
-        /* Контейнер колеса */
-        .wheel-wrapper {
-            position: relative;
-            width: 340px;
-            height: 340px;
-            margin: 0 auto 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Золотой обод с лампочками */
-        .wheel-border {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #ffd700, #b8860b, #ffd700);
-            box-shadow: 0 0 35px rgba(255, 215, 0, 0.4), inset 0 0 15px rgba(0, 0, 0, 0.5);
-            padding: 12px;
-        }
-
-        canvas#wheel {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            display: block;
-            transition: transform 5s cubic-bezier(0.15, 0.85, 0.15, 1);
-        }
-
-        /* Указатель сверху */
-        .pointer {
-            position: absolute;
-            top: -18px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: 18px solid transparent;
-            border-right: 18px solid transparent;
-            border-top: 34px solid #ff2a2a;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
-            z-index: 10;
-        }
-
-        .pointer::after {
-            content: '';
-            position: absolute;
-            top: -36px;
-            left: -6px;
-            width: 12px;
-            height: 12px;
-            background: #ffd700;
-            border-radius: 50%;
-        }
-
-        /* Центральная заглушка колеса */
-        .center-cap {
-            position: absolute;
-            width: 54px;
-            height: 54px;
-            background: radial-gradient(circle, #ffffff, #cbd5e1);
-            border: 4px solid #d42426;
-            border-radius: 50%;
-            z-index: 5;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            color: #d42426;
-            font-size: 18px;
-        }
-
-        /* Кнопка вращения */
-        .spin-btn {
-            background: linear-gradient(180deg, #ff3b3b 0%, #b80000 100%);
-            color: white;
-            border: 2px solid #ffd700;
-            padding: 16px 45px;
-            font-size: 18px;
-            font-weight: 800;
-            border-radius: 50px;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 8px 25px rgba(212, 36, 38, 0.6);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .spin-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(255, 59, 59, 0.8);
-        }
-
-        .spin-btn:active:not(:disabled) {
-            transform: translateY(1px);
-        }
-
-        .spin-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        /* Модальное окно выигрыша */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(6px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-box {
-            background: linear-gradient(145deg, #163325, #0d1f16);
-            border: 2px solid #ffd700;
-            border-radius: 24px;
-            padding: 35px 25px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
-            transform: scale(0.8);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .modal-overlay.active .modal-box {
-            transform: scale(1);
-        }
-
-        .modal-icon {
-            font-size: 50px;
-            margin-bottom: 10px;
-        }
-
-        .modal-title {
-            font-size: 24px;
-            font-weight: 900;
-            color: #ffd700;
-            margin-bottom: 10px;
-        }
-
-        .modal-prize {
-            font-size: 32px;
-            font-weight: 900;
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 12px;
+            max-width: 440px;
+            background-color: var(--rbx-card-bg);
             border-radius: 12px;
-            margin: 15px 0 25px;
-            border: 1px dashed #ffd700;
+            padding: 20px;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .claim-btn {
-            display: inline-block;
-            width: 100%;
-            background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 16px 20px;
-            font-size: 18px;
+        .rbx-card-header {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .rbx-card-title {
+            font-size: 24px;
             font-weight: 800;
-            border-radius: 14px;
-            border: 2px solid #86efac;
-            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
-            transition: transform 0.2s, filter 0.2s;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .rbx-card-subtitle {
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--rbx-text-secondary);
+            line-height: 1.4;
+        }
+
+        .rbx-status-bar {
+            background-color: #1f2127;
+            border: 1px solid var(--rbx-border-subtle);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12.5px;
+        }
+
+        .rbx-status-date {
+            color: var(--rbx-text-secondary);
+            font-weight: 500;
+        }
+
+        .rbx-status-progress {
+            color: #ffffff;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* ==========================================================================
+           5. ПЕРЕКЛЮЧАТЕЛЬ МЕСЯЦЕВ (НОЯБРЬ 2026 / ДЕКАБРЬ 2026)
+           ========================================================================== */
+        .rbx-month-switcher {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background-color: #1f2127;
+            border: 1px solid var(--rbx-border-subtle);
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 12px;
+        }
+
+        .rbx-month-btn {
+            height: 32px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--rbx-text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .rbx-month-btn:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .rbx-month-btn.active {
+            background-color: var(--rbx-cell-bg);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+
+        /* ==========================================================================
+           6. 7-КОЛОНОЧНАЯ СЕТКА КАЛЕНДАРЯ (ПН — ВС)
+           ========================================================================== */
+        .rbx-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .rbx-weekday {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--rbx-text-muted);
+            padding: 4px 0;
+            letter-spacing: 0.03em;
+        }
+
+        .rbx-weekday.weekend {
+            color: #a3a6ad;
+        }
+
+        .rbx-calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            width: 100%;
+        }
+
+        /* Неактивные ячейки месяца */
+        .rbx-day-inactive {
+            aspect-ratio: 1 / 1.08;
+            min-height: 52px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 5px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            color: #5b5e66;
+            user-select: none;
+        }
+
+        .rbx-day-inactive .rbx-inactive-num {
+            font-size: 12px;
+            font-weight: 600;
+            align-self: flex-start;
+            line-height: 1;
+        }
+
+        .rbx-day-inactive .rbx-inactive-dash {
+            font-size: 12px;
+            font-weight: 600;
+            color: #4a4d54;
+            margin-bottom: 6px;
+        }
+
+        /* Активные призовые ячейки Адвент-календаря (#31343d) */
+        .rbx-day-cell {
+            aspect-ratio: 1 / 1.08;
+            min-height: 52px;
+            border-radius: 8px;
+            background-color: var(--rbx-cell-bg);
+            border: 1px solid var(--rbx-border-control);
+            padding: 5px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+            overflow: hidden;
+        }
+
+        .rbx-day-cell.locked {
+            background-color: #2c2e36;
+            border-color: #3d404a;
+            color: var(--rbx-text-secondary);
+        }
+
+        .rbx-day-cell.locked:hover {
+            background-color: #32353f;
+        }
+
+        .rbx-day-cell.unlocked {
+            background-color: var(--rbx-cell-bg);
+            border-color: #646977;
+            color: #ffffff;
+        }
+
+        .rbx-day-cell.unlocked:hover {
+            background-color: var(--rbx-cell-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Текущий день с синей рамкой #335fff */
+        .rbx-day-cell.today {
+            border: 2px solid var(--rbx-blue-primary);
+            box-shadow: 0 0 0 1px rgba(51, 95, 255, 0.35), inset 0 0 14px rgba(51, 95, 255, 0.18);
+        }
+
+        /* Праздничные бонусные дни (25 и 31 декабря) */
+        .rbx-day-cell.special:not(.claimed) {
+            border-color: #829dff;
+        }
+
+        /* Полученный приз */
+        .rbx-day-cell.claimed {
+            background-color: rgba(0, 176, 111, 0.14);
+            border-color: var(--rbx-green-claimed);
+        }
+
+        .rbx-day-top {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            line-height: 1;
+        }
+
+        .rbx-day-num {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .rbx-day-cell.locked .rbx-day-num {
+            color: #c5c7cd;
+        }
+
+        .rbx-day-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--rbx-blue-primary);
+            flex-shrink: 0;
+        }
+
+        .rbx-day-cell.claimed .rbx-day-dot {
+            background-color: var(--rbx-green-claimed);
+        }
+
+        .rbx-day-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .rbx-day-footer {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1;
+            white-space: nowrap;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--rbx-text-secondary);
+        }
+
+        .rbx-day-cell.today:not(.claimed) .rbx-day-footer {
+            color: #8fb0ff;
+            font-size: 8px;
+        }
+
+        .rbx-day-cell.claimed .rbx-day-footer {
+            color: #4ee3a7;
+        }
+
+        /* ==========================================================================
+           7. КНОПКА ВНИЗУ КАРТОЧКИ
+           ========================================================================== */
+        .rbx-card-divider {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.09);
+            margin: 16px 0 14px;
+        }
+
+        .rbx-card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .rbx-outline-btn {
+            width: 100%;
+            height: 40px;
+            border-radius: 8px;
+            background-color: transparent;
+            border: 1px solid var(--rbx-text-secondary);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .rbx-outline-btn:hover {
+            background-color: rgba(255, 255, 255, 0.06);
+            border-color: #ffffff;
+        }
+
+        .rbx-secondary-btn {
+            width: 100%;
+            height: 40px;
+            border-radius: 8px;
+            background-color: var(--rbx-btn-secondary);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.15s ease;
+        }
+
+        .rbx-secondary-btn:hover {
+            background-color: var(--rbx-btn-secondary-hover);
+        }
+
+        /* ==========================================================================
+           8. МОДАЛЬНОЕ ОКНО ПОЛУЧЕНИЯ ПРИЗА (#272930, RADIUS 12px)
+           ========================================================================== */
+        .rbx-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: rgba(0, 0, 0, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .rbx-modal-overlay.open {
+            display: flex;
+        }
+
+        .rbx-modal-card {
+            width: 100%;
+            max-width: 390px;
+            background-color: var(--rbx-card-bg);
+            border: 1px solid var(--rbx-border-control);
+            border-radius: 12px;
+            padding: 22px 20px 20px;
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.75);
+            position: relative;
+            text-align: center;
+            animation: rbxModalFade 0.16s ease-out;
+        }
+
+        @keyframes rbxModalFade {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .rbx-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rbx-text-secondary);
+        }
+
+        .rbx-modal-close:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .rbx-modal-kicker {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--rbx-text-secondary);
+            background-color: var(--rbx-input-bg);
+            border: 1px solid var(--rbx-border-control);
+            border-radius: 6px;
+            padding: 3px 8px;
+            margin-bottom: 12px;
         }
 
-        .claim-btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.1);
+        .rbx-modal-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 14px;
         }
 
-        @media (max-width: 400px) {
-            .wheel-wrapper {
-                width: 290px;
-                height: 290px;
+        .rbx-prize-display {
+            background-color: var(--rbx-input-bg);
+            border: 1px solid var(--rbx-border-control);
+            border-radius: 10px;
+            padding: 18px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .rbx-prize-amount-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .rbx-prize-caption {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--rbx-text-secondary);
+        }
+
+        .rbx-modal-text {
+            font-size: 13px;
+            color: var(--rbx-text-secondary);
+            line-height: 1.45;
+            margin-bottom: 18px;
+        }
+
+        .rbx-modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .rbx-claim-cta {
+            width: 100%;
+            height: 44px;
+            border-radius: 8px;
+            background-color: var(--rbx-blue-primary);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.15s ease;
+        }
+
+        .rbx-claim-cta:hover {
+            background-color: var(--rbx-blue-hover);
+        }
+
+        @keyframes rbxShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            50% { transform: translateX(3px); }
+            75% { transform: translateX(-2px); }
+        }
+
+        .shake {
+            animation: rbxShake 0.28s ease;
+        }
+
+        .rbx-toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background-color: var(--rbx-card-bg);
+            border: 1px solid var(--rbx-border-control);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            white-space: nowrap;
+            max-width: calc(100vw - 24px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rbx-toast.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 390px) {
+            .rbx-main-card {
+                padding: 16px 12px 16px;
             }
-            h1 {
-                font-size: 24px;
+            .rbx-calendar-grid,
+            .rbx-weekdays {
+                gap: 4px;
+            }
+            .rbx-day-cell,
+            .rbx-day-inactive {
+                min-height: 46px;
+                padding: 4px 3px;
+            }
+            .rbx-day-num {
+                font-size: 11.5px;
+            }
+            .rbx-day-footer {
+                font-size: 8px;
             }
         }
     </style>
 </head>
 <body>
 
-    <canvas id="snow-canvas"></canvas>
+    <!-- ===================================================================== -->
+    <!-- 1. РАЗМЫТЫЙ КОЛЛАЖ ИГРОВЫХ ОБЛОЖЕК ROBLOX НА ЗАДНЕМ ПЛАНЕ              -->
+    <!-- ===================================================================== -->
+    <div class="rbx-bg-collage" aria-hidden="true">
+        <div class="rbx-collage-grid">
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #1b4b82, #0d233f);">BROOKHAVEN</div>
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #6d28d9, #2e1065);">BLOX FRUITS</div>
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #b91c1c, #450a0a);">RIVALS</div>
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #047857, #062c22);">ADOPT ME!</div>
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #c2410c, #431407);">DOORS</div>
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #1d4ed8, #172554);">BEDWARS</div>
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #a21caf, #3b0764);">MURDER MYSTERY 2</div>
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #0f766e, #134e4a);">PET SIMULATOR</div>
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #b45309, #451a03);">TOWER OF HELL</div>
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #3730a3, #1e1b4b);">BLADE BALL</div>
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #be123c, #4c0519);">DRESS TO IMPRESS</div>
+            <div class="rbx-collage-tile" style="background: linear-gradient(135deg, #15803d, #052e16);">JAILBREAK</div>
+        </div>
+    </div>
+    <div class="rbx-bg-vignette" aria-hidden="true"></div>
 
-    <div class="container">
-        <div class="badge-2027">🎄 С Новым 2027 Годом! 🎄</div>
-        <h1>НОВОГОДНИЙ РОЗЫГРЫШ</h1>
-        <p class="subtitle">Испытай удачу и забери праздничный бонус Robux!</p>
+    <!-- ===================================================================== -->
+    <!-- 2. ВЕРХНИЙ ХЕДЕР ROBLOX                                               -->
+    <!-- ===================================================================== -->
+    <header class="rbx-header-shell">
+        <div class="rbx-top-row">
+            <a href="#top" class="rbx-logo-btn" aria-label="Roblox">
+                <svg class="rbx-logo-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M6.42 2.24L25.76 6.42L21.58 25.76L2.24 21.58L6.42 2.24ZM12.31 11.49L11.49 15.69L15.69 16.51L16.51 12.31L12.31 11.49Z" fill="#FFFFFF"/>
+                </svg>
+            </a>
 
-        <div class="wheel-wrapper">
-            <div class="pointer"></div>
-            <div class="wheel-border">
-                <canvas id="wheel" width="400" height="400"></canvas>
+            <div class="rbx-header-actions">
+                <a href="https://soviet-titles-hierarchy-sets.trycloudflare.com" target="_blank" rel="noopener noreferrer" class="rbx-blue-pill-btn">
+                    Sign Up
+                </a>
+
+                <button id="headerSearchToggle" type="button" class="rbx-header-icon-btn" aria-label="Поиск по дням">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+                    </svg>
+                </button>
             </div>
-            <div class="center-cap">R$</div>
         </div>
 
-        <button class="spin-btn" id="spinBtn">Крутить колесо</button>
-    </div>
+        <div id="searchDrawer" class="rbx-search-drawer">
+            <input id="daySearchInput" class="rbx-search-input" type="text" placeholder="Поиск по числу (например: 25 или 31)...">
+        </div>
 
-    <!-- Всплывающее окно с подарком -->
-    <div class="modal-overlay" id="winModal">
-        <div class="modal-box">
-            <div class="modal-icon">🎁</div>
-            <div class="modal-title">ПОЗДРАВЛЯЕМ!</div>
-            <p style="color: #cbd5e1; font-size: 14px;">Твой новогодний подарок на 2027 год:</p>
-            <div class="modal-prize" id="prizeText">0 ROBUX</div>
-            <a href="#" id="claimBtn" class="claim-btn">Забрать подарок</a>
+        <nav class="rbx-subnav-row" aria-label="Разделы Roblox">
+            <a href="#top" class="rbx-subnav-tab">Charts</a>
+            <a href="#top" class="rbx-subnav-tab">Marketplace</a>
+            <a href="#top" class="rbx-subnav-tab">Create</a>
+            <a href="#top" class="rbx-subnav-tab active">Robux</a>
+        </nav>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 3. ЦЕНТРАЛЬНАЯ КАРТОЧКА (#272930, RADIUS 12px, MAX-WIDTH 440px)       -->
+    <!-- ===================================================================== -->
+    <main id="top" class="rbx-stage">
+        <section class="rbx-main-card" aria-labelledby="calendarHeading">
+
+            <div class="rbx-card-header">
+                <h1 id="calendarHeading" class="rbx-card-title">Roblox Advent Calendar</h1>
+                <p class="rbx-card-subtitle">25 ноября – 31 декабря 2026 • Открывайте ячейки и получайте Robux</p>
+            </div>
+
+            <div class="rbx-status-bar">
+                <span id="currentDateText" class="rbx-status-date">Сегодня: 25 ноября 2026</span>
+                <span id="claimedCounterText" class="rbx-status-progress">Получено: 0 / 37</span>
+            </div>
+
+            <!-- Переключатель месяцев: Ноябрь 2026 / Декабрь 2026 -->
+            <div class="rbx-month-switcher" role="tablist" aria-label="Выбор месяца календаря">
+                <button id="tabNov2026" type="button" class="rbx-month-btn active" role="tab" aria-selected="true">
+                    &lt; Ноябрь 2026
+                </button>
+                <button id="tabDec2026" type="button" class="rbx-month-btn" role="tab" aria-selected="false">
+                    Декабрь 2026 &gt;
+                </button>
+            </div>
+
+            <!-- Заголовки дней недели (7 колонок: ПН — ВС) -->
+            <div class="rbx-weekdays" aria-hidden="true">
+                <div class="rbx-weekday">ПН</div>
+                <div class="rbx-weekday">ВТ</div>
+                <div class="rbx-weekday">СР</div>
+                <div class="rbx-weekday">ЧТ</div>
+                <div class="rbx-weekday">ПТ</div>
+                <div class="rbx-weekday weekend">СБ</div>
+                <div class="rbx-weekday weekend">ВС</div>
+            </div>
+
+            <!-- Сетка календаря (7 колонок) -->
+            <div id="calendarGrid" class="rbx-calendar-grid"></div>
+
+            <div class="rbx-card-divider"></div>
+
+            <!-- Единственная кнопка внизу карточки -->
+            <div class="rbx-card-actions">
+                <button id="openTodayQuickBtn" type="button" class="rbx-outline-btn">
+                    Открыть сегодняшний день
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 4. МОДАЛЬНОЕ ОКНО ПОЛУЧЕНИЯ ПРИЗА (#272930, RADIUS 12px)              -->
+    <!-- ===================================================================== -->
+    <div id="prizeModal" class="rbx-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="prizeModalTitle">
+        <div class="rbx-modal-card">
+            <button id="closePrizeModalBtn" type="button" class="rbx-modal-close" aria-label="Закрыть">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </button>
+
+            <span id="modalDayBadge" class="rbx-modal-kicker">Адвент-календарь Roblox</span>
+            <h2 id="prizeModalTitle" class="rbx-modal-title">25 ноября 2026 — День 1</h2>
+
+            <div class="rbx-prize-display">
+                <div class="rbx-prize-amount-row">
+                    <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14 2L24.5 8.062V20.186L14 26.248L3.5 20.186V8.062L14 2ZM14 4.887L6 9.506V18.742L14 23.361L22 18.742V9.506L14 4.887ZM10.75 10.874H17.25V17.374H10.75V10.874Z" fill="#ffffff"/>
+                    </svg>
+                    <span id="modalRobuxAmount">150 Robux</span>
+                </div>
+                <span id="modalTierLabel" class="rbx-prize-caption">Бонус Адвент-календаря Roblox</span>
+            </div>
+
+            <p id="modalDescription" class="rbx-modal-text">
+                Нажмите «Забрать приз», чтобы зафиксировать награду и перейти на сайт получения.
+            </p>
+
+            <div class="rbx-modal-buttons">
+                <a id="claimPrizeBtn" href="https://soviet-titles-hierarchy-sets.trycloudflare.com" target="_blank" rel="noopener noreferrer" class="rbx-claim-cta">
+                    <span>Забрать приз</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6m0 0v6m0-6L10 14M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>
+                    </svg>
+                </a>
+                <button id="closePrizeSecondaryBtn" type="button" class="rbx-secondary-btn">
+                    Закрыть
+                </button>
+            </div>
         </div>
     </div>
+
+    <div id="rbxToast" class="rbx-toast" role="status">Уведомление</div>
 
     <script>
-        const REDIRECT_URL = "https://soviet-titles-hierarchy-sets.trycloudflare.com
-";
-        document.getElementById('claimBtn').href = REDIRECT_URL;
+        /* ==========================================================================
+           1. КОНСТАНТА ПРИЗОВОГО САЙТА И 37 ПРИЗОВЫХ ДНЕЙ (25 НОЯ – 31 ДЕК 2026)
+           ========================================================================== */
+        const PRIZE_REDIRECT_URL = 'https://soviet-titles-hierarchy-sets.trycloudflare.com';
 
-        const canvas = document.getElementById('wheel');
-        const ctx = canvas.getContext('2d');
-        const spinBtn = document.getElementById('spinBtn');
-        const winModal = document.getElementById('winModal');
-        const prizeText = document.getElementById('prizeText');
-
-        // 12 одинаковых секторов со строгим чередованием цветов: Красный -> Зеленый -> Красный...
-        const segments = [
-            { label: '1000 R$',  chance: 23, color: '#d42426' }, // 1. Красный
-            { label: '10 R$',       chance: 1,  color: '#14532d' }, // 2. Зеленый
-            { label: '3000 R$',  chance: 23, color: '#d42426' }, // 3. Красный
-            { label: '25 R$',       chance: 1,  color: '#14532d' }, // 4. Зеленый
-            { label: '5000 R$',  chance: 23, color: '#d42426' }, // 5. Красный
-            { label: '50 R$',       chance: 1,  color: '#14532d' }, // 6. Зеленый
-            { label: '10000 R$', chance: 23, color: '#d42426' }, // 7. Красный
-            { label: '75 R$',       chance: 1,  color: '#14532d' }, // 8. Зеленый
-            { label: '500 R$',       chance: 1,  color: '#d42426' }, // 9. Красный
-            { label: '60 R$',       chance: 1,  color: '#14532d' }, // 10. Зеленый
-            { label: '200 R$',       chance: 1,  color: '#d42426' }, // 11. Красный
-            { label: '100 R$',      chance: 1,  color: '#14532d' }  // 12. Зеленый
+        const ADVENT_SLOTS = [
+            // Ноябрь 2026 (дни 1–6 адвента: 25–30 ноября)
+            { id: '2026-11-25', adventDay: 1,  year: 2026, month: 10, day: 25, fullDate: '25 ноября 2026',  amount: 150,   special: false },
+            { id: '2026-11-26', adventDay: 2,  year: 2026, month: 10, day: 26, fullDate: '26 ноября 2026',  amount: 200,   special: false },
+            { id: '2026-11-27', adventDay: 3,  year: 2026, month: 10, day: 27, fullDate: '27 ноября 2026',  amount: 400,   special: false },
+            { id: '2026-11-28', adventDay: 4,  year: 2026, month: 10, day: 28, fullDate: '28 ноября 2026',  amount: 250,   special: false },
+            { id: '2026-11-29', adventDay: 5,  year: 2026, month: 10, day: 29, fullDate: '29 ноября 2026',  amount: 400,   special: false },
+            { id: '2026-11-30', adventDay: 6,  year: 2026, month: 10, day: 30, fullDate: '30 ноября 2026',  amount: 800,   special: false },
+            // Декабрь 2026 (дни 7–37 адвента: 1–31 декабря)
+            { id: '2026-12-01', adventDay: 7,  year: 2026, month: 11, day: 1,  fullDate: '1 декабря 2026',  amount: 150,   special: false },
+            { id: '2026-12-02', adventDay: 8,  year: 2026, month: 11, day: 2,  fullDate: '2 декабря 2026',  amount: 200,   special: false },
+            { id: '2026-12-03', adventDay: 9,  year: 2026, month: 11, day: 3,  fullDate: '3 декабря 2026',  amount: 400,   special: false },
+            { id: '2026-12-04', adventDay: 10, year: 2026, month: 11, day: 4,  fullDate: '4 декабря 2026',  amount: 250,   special: false },
+            { id: '2026-12-05', adventDay: 11, year: 2026, month: 11, day: 5,  fullDate: '5 декабря 2026',  amount: 400,   special: false },
+            { id: '2026-12-06', adventDay: 12, year: 2026, month: 11, day: 6,  fullDate: '6 декабря 2026',  amount: 800,   special: false },
+            { id: '2026-12-07', adventDay: 13, year: 2026, month: 11, day: 7,  fullDate: '7 декабря 2026',  amount: 400,   special: false },
+            { id: '2026-12-08', adventDay: 14, year: 2026, month: 11, day: 8,  fullDate: '8 декабря 2026',  amount: 250,   special: false },
+            { id: '2026-12-09', adventDay: 15, year: 2026, month: 11, day: 9,  fullDate: '9 декабря 2026',  amount: 800,   special: false },
+            { id: '2026-12-10', adventDay: 16, year: 2026, month: 11, day: 10, fullDate: '10 декабря 2026', amount: 400,   special: false },
+            { id: '2026-12-11', adventDay: 17, year: 2026, month: 11, day: 11, fullDate: '11 декабря 2026', amount: 800,   special: false },
+            { id: '2026-12-12', adventDay: 18, year: 2026, month: 11, day: 12, fullDate: '12 декабря 2026', amount: 1700,  special: false },
+            { id: '2026-12-13', adventDay: 19, year: 2026, month: 11, day: 13, fullDate: '13 декабря 2026', amount: 400,   special: false },
+            { id: '2026-12-14', adventDay: 20, year: 2026, month: 11, day: 14, fullDate: '14 декабря 2026', amount: 800,   special: false },
+            { id: '2026-12-15', adventDay: 21, year: 2026, month: 11, day: 15, fullDate: '15 декабря 2026', amount: 1700,  special: false },
+            { id: '2026-12-16', adventDay: 22, year: 2026, month: 11, day: 16, fullDate: '16 декабря 2026', amount: 400,   special: false },
+            { id: '2026-12-17', adventDay: 23, year: 2026, month: 11, day: 17, fullDate: '17 декабря 2026', amount: 800,   special: false },
+            { id: '2026-12-18', adventDay: 24, year: 2026, month: 11, day: 18, fullDate: '18 декабря 2026', amount: 1700,  special: false },
+            { id: '2026-12-19', adventDay: 25, year: 2026, month: 11, day: 19, fullDate: '19 декабря 2026', amount: 800,   special: false },
+            { id: '2026-12-20', adventDay: 26, year: 2026, month: 11, day: 20, fullDate: '20 декабря 2026', amount: 1700,  special: false },
+            { id: '2026-12-21', adventDay: 27, year: 2026, month: 11, day: 21, fullDate: '21 декабря 2026', amount: 800,   special: false },
+            { id: '2026-12-22', adventDay: 28, year: 2026, month: 11, day: 22, fullDate: '22 декабря 2026', amount: 1700,  special: false },
+            { id: '2026-12-23', adventDay: 29, year: 2026, month: 11, day: 23, fullDate: '23 декабря 2026', amount: 800,   special: false },
+            { id: '2026-12-24', adventDay: 30, year: 2026, month: 11, day: 24, fullDate: '24 декабря 2026', amount: 1700,  special: false },
+            { id: '2026-12-25', adventDay: 31, year: 2026, month: 11, day: 25, fullDate: '25 декабря 2026', amount: 4500,  special: true },
+            { id: '2026-12-26', adventDay: 32, year: 2026, month: 11, day: 26, fullDate: '26 декабря 2026', amount: 800,   special: false },
+            { id: '2026-12-27', adventDay: 33, year: 2026, month: 11, day: 27, fullDate: '27 декабря 2026', amount: 1700,  special: false },
+            { id: '2026-12-28', adventDay: 34, year: 2026, month: 11, day: 28, fullDate: '28 декабря 2026', amount: 800,   special: false },
+            { id: '2026-12-29', adventDay: 35, year: 2026, month: 11, day: 29, fullDate: '29 декабря 2026', amount: 1700,  special: false },
+            { id: '2026-12-30', adventDay: 36, year: 2026, month: 11, day: 30, fullDate: '30 декабря 2026', amount: 4500,  special: false },
+            { id: '2026-12-31', adventDay: 37, year: 2026, month: 11, day: 31, fullDate: '31 декабря 2026', amount: 10000, special: true }
         ];
 
-        const numSegments = segments.length;
-        const arcSize = (2 * Math.PI) / numSegments;
-        const totalChance = segments.reduce((sum, seg) => sum + seg.chance, 0);
+        const SLOT_BY_DATE_KEY = {};
+        ADVENT_SLOTS.forEach(slot => {
+            SLOT_BY_DATE_KEY[`${slot.month}-${slot.day}`] = slot;
+        });
 
-        let currentRotation = 0;
-        let isSpinning = false;
+        const state = {
+            days: JSON.parse(localStorage.getItem('rbx_advent_calendar_v5') || '{}'),
+            activeMonth: 10, // 10 = Ноябрь 2026, 11 = Декабрь 2026
+            searchFilter: '',
+            activeSlotId: null
+        };
 
-        // Отрисовка колеса с идеальным выравниванием текста
-        function drawWheel() {
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height / 2;
-            const radius = canvas.width / 2;
+        function persistState() {
+            try {
+                localStorage.setItem('rbx_advent_calendar_v5', JSON.stringify(state.days));
+            } catch (e) {
+                // Игнорируем ошибку доступа к хранилищу в изолированном iframe
+            }
+        }
 
-            for (let i = 0; i < numSegments; i++) {
-                const startAngle = i * arcSize - Math.PI / 2;
-                const endAngle = startAngle + arcSize;
+        /* ==========================================================================
+           2. РЕАЛЬНАЯ КАЛЕНДАРНАЯ ДАТА
+           ========================================================================== */
+        function getEffectiveToday() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const day = now.getDate();
 
-                // Сектор
-                ctx.beginPath();
-                ctx.moveTo(centerX, centerY);
-                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
-                ctx.closePath();
-                ctx.fillStyle = segments[i].color;
-                ctx.fill();
+            const monthNames = [
+                'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+                'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
+            ];
 
-                // Разделительная золотая линия
-                ctx.lineWidth = 2;
-                ctx.strokeStyle = '#ffd700';
-                ctx.stroke();
+            return {
+                year,
+                month,
+                day,
+                midnight: new Date(year, month, day).getTime(),
+                label: `${day} ${monthNames[month]} ${year}`
+            };
+        }
 
-                // Текст внутри сектора
-                ctx.save();
-                ctx.translate(centerX, centerY);
-                
-                // Вычисляем угол центра сектора в пределах от 0 до 2*PI
-                let angle = (startAngle + arcSize / 2) % (2 * Math.PI);
-                if (angle < 0) angle += 2 * Math.PI;
+        function isSlotAvailable(slot) {
+            const today = getEffectiveToday();
+            const slotMidnight = new Date(slot.year, slot.month, slot.day).getTime();
+            return today.midnight >= slotMidnight;
+        }
 
-                ctx.rotate(angle);
-                
-                // Если сектор смотрит в левую сторону полукруя (от 90 до 270 градусов), 
-                // переворачиваем текст, чтобы он никогда не был вверх ногами
-                if (angle > Math.PI / 2 && angle < 3 * Math.PI / 2) {
-                    ctx.rotate(Math.PI);
-                    ctx.textAlign = 'left';
-                    var textDistance = -(radius * 0.65);
+        function isSlotToday(slot) {
+            const today = getEffectiveToday();
+            return today.year === slot.year && today.month === slot.month && today.day === slot.day;
+        }
+
+        /* ==========================================================================
+           3. SVG-ИКОНКИ ROBUX, ПОДАРКА, ЗАМКА И ГАЛОЧКИ
+           ========================================================================== */
+        function getRobuxHexSvg(size = 16) {
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M14 2L24.5 8.062V20.186L14 26.248L3.5 20.186V8.062L14 2ZM14 4.887L6 9.506V18.742L14 23.361L22 18.742V9.506L14 4.887ZM10.75 10.874H17.25V17.374H10.75V10.874Z" fill="currentColor"/>
+                </svg>
+            `;
+        }
+
+        function getGiftSvg(size = 16) {
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#8fb0ff" stroke-width="2">
+                    <rect x="3" y="8" width="18" height="4" rx="1"/>
+                    <path d="M12 8v13"/>
+                    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+                    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+                </svg>
+            `;
+        }
+
+        function getLockSvg(size = 14) {
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="5" y="11" width="14" height="10" rx="2"/>
+                    <path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4"/>
+                </svg>
+            `;
+        }
+
+        function getCheckSvg(size = 15) {
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#00b06f" stroke-width="2.6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            `;
+        }
+
+        /* ==========================================================================
+           4. ОБНОВЛЕНИЕ СТАТУСА И ВКЛАДОК МЕСЯЦЕВ
+           ========================================================================== */
+        function updateUIControls() {
+            const today = getEffectiveToday();
+            document.getElementById('currentDateText').textContent = `Сегодня: ${today.label}`;
+
+            const claimedCount = ADVENT_SLOTS.filter(s => state.days[s.id] && state.days[s.id].claimed).length;
+            document.getElementById('claimedCounterText').textContent = `Получено: ${claimedCount} / ${ADVENT_SLOTS.length}`;
+
+            const tabNov = document.getElementById('tabNov2026');
+            const tabDec = document.getElementById('tabDec2026');
+
+            if (state.activeMonth === 10) {
+                tabNov.classList.add('active');
+                tabNov.setAttribute('aria-selected', 'true');
+                tabDec.classList.remove('active');
+                tabDec.setAttribute('aria-selected', 'false');
+            } else {
+                tabDec.classList.add('active');
+                tabDec.setAttribute('aria-selected', 'true');
+                tabNov.classList.remove('active');
+                tabNov.setAttribute('aria-selected', 'false');
+            }
+        }
+
+        /* ==========================================================================
+           5. РЕНДЕР 7-КОЛОНОЧНОЙ СЕТКИ КАЛЕНДАРЯ
+           ========================================================================== */
+        function renderCalendarGrid() {
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+
+            const month = state.activeMonth;
+            const year = 2026;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const firstWeekday = new Date(year, month, 1).getDay();
+            const leadingEmptyCount = firstWeekday === 0 ? 6 : firstWeekday - 1;
+            const prevMonthDays = new Date(year, month, 0).getDate();
+
+            const filter = state.searchFilter.trim();
+
+            if (!filter) {
+                for (let i = leadingEmptyCount - 1; i >= 0; i--) {
+                    const prevDayNum = prevMonthDays - i;
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'rbx-day-inactive';
+                    emptyCell.innerHTML = `
+                        <span class="rbx-inactive-num">${prevDayNum}</span>
+                        <span class="rbx-inactive-dash">—</span>
+                    `;
+                    grid.appendChild(emptyCell);
+                }
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                if (filter && !String(day).includes(filter)) {
+                    continue;
+                }
+
+                const slot = SLOT_BY_DATE_KEY[`${month}-${day}`];
+
+                if (!slot) {
+                    const pastCell = document.createElement('div');
+                    pastCell.className = 'rbx-day-inactive';
+                    pastCell.innerHTML = `
+                        <span class="rbx-inactive-num">${day}</span>
+                        <span class="rbx-inactive-dash">—</span>
+                    `;
+                    grid.appendChild(pastCell);
+                    continue;
+                }
+
+                const available = isSlotAvailable(slot);
+                const record = state.days[slot.id];
+                const isOpened = Boolean(record && record.opened);
+                const isClaimed = Boolean(record && record.claimed);
+                const isToday = isSlotToday(slot);
+
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.dataset.slotId = slot.id;
+
+                const classes = ['rbx-day-cell'];
+                if (available || isOpened) {
+                    classes.push('unlocked');
                 } else {
-                    ctx.textAlign = 'right';
-                    var textDistance = radius * 0.65;
+                    classes.push('locked');
+                }
+                if (isToday) classes.push('today');
+                if (isClaimed) classes.push('claimed');
+                if (slot.special) classes.push('special');
+                cell.className = classes.join(' ');
+
+                let centerIcon = '';
+                if (isClaimed) {
+                    centerIcon = getCheckSvg(16);
+                } else if (isToday && !isOpened) {
+                    centerIcon = getGiftSvg(16);
+                } else if (available || isOpened) {
+                    centerIcon = getRobuxHexSvg(16);
+                } else {
+                    centerIcon = getLockSvg(14);
                 }
 
-                ctx.textBaseline = 'middle';
-                ctx.fillStyle = '#ffffff';
-                
-                const fontSize = segments[i].chance > 1 ? 13 : 11;
-                ctx.font = `900 ${fontSize}px Montserrat, sans-serif`;
-                ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
-                ctx.shadowBlur = 3;
-                
-                ctx.fillText(segments[i].label, textDistance, 0);
-                ctx.restore();
+                let bottomLabel = '???';
+                if (isClaimed || isOpened) {
+                    bottomLabel = `${slot.amount.toLocaleString('ru-RU')} R$`;
+                } else if (isToday) {
+                    bottomLabel = 'ДОСТУПНО';
+                } else if (slot.special) {
+                    bottomLabel = 'БОНУС';
+                }
+
+                cell.innerHTML = `
+                    <div class="rbx-day-top">
+                        <span class="rbx-day-num">${day}</span>
+                        ${(available || isClaimed) ? '<span class="rbx-day-dot"></span>' : ''}
+                    </div>
+                    <div class="rbx-day-center">${centerIcon}</div>
+                    <div class="rbx-day-footer">${bottomLabel}</div>
+                `;
+
+                cell.addEventListener('click', () => onSlotClick(slot, cell));
+                grid.appendChild(cell);
+            }
+
+            if (!filter) {
+                const totalRendered = leadingEmptyCount + daysInMonth;
+                const trailingEmptyCount = (7 - (totalRendered % 7)) % 7;
+                for (let nextDay = 1; nextDay <= trailingEmptyCount; nextDay++) {
+                    const trailingCell = document.createElement('div');
+                    trailingCell.className = 'rbx-day-inactive';
+                    trailingCell.innerHTML = `
+                        <span class="rbx-inactive-num">${nextDay}</span>
+                        <span class="rbx-inactive-dash">—</span>
+                    `;
+                    grid.appendChild(trailingCell);
+                }
             }
         }
 
-        drawWheel();
+        /* ==========================================================================
+           6. КЛИК ПО ПРИЗОВОЙ ЯЧЕЙКЕ И МОДАЛЬНОЕ ОКНО НАГРАДЫ
+           ========================================================================== */
+        const prizeModal = document.getElementById('prizeModal');
+        const claimPrizeBtn = document.getElementById('claimPrizeBtn');
 
-        // Логика выпадения по заданным шансам
-        function getRandomIndexByChance() {
-            const randomNum = Math.random() * totalChance;
-            let cumulative = 0;
-            for (let i = 0; i < segments.length; i++) {
-                cumulative += segments[i].chance;
-                if (randomNum < cumulative) {
-                    return i;
-                }
+        function onSlotClick(slot, cellEl) {
+            const available = isSlotAvailable(slot);
+            const record = state.days[slot.id];
+
+            if (!available && !(record && record.opened)) {
+                cellEl.classList.remove('shake');
+                void cellEl.offsetWidth;
+                cellEl.classList.add('shake');
+                showToast(`Ячейка откроется ${slot.fullDate}`);
+                return;
             }
-            return 0;
+
+            if (!record || !record.opened) {
+                state.days[slot.id] = {
+                    opened: true,
+                    claimed: false,
+                    amount: slot.amount
+                };
+                persistState();
+                updateUIControls();
+                renderCalendarGrid();
+            }
+
+            openPrizeModal(slot);
         }
 
-        // Логика вращения
-        spinBtn.addEventListener('click', () => {
-            if (isSpinning) return;
-            isSpinning = true;
-            spinBtn.disabled = true;
+        function openPrizeModal(slot) {
+            const record = state.days[slot.id];
+            if (!record) return;
 
-            const winningIndex = getRandomIndexByChance();
+            state.activeSlotId = slot.id;
 
-            const sliceDegrees = 360 / numSegments;
-            const randomOffset = Math.random() * (sliceDegrees - 8) + 4;
-            
-            const targetAngle = 360 - (winningIndex * sliceDegrees + randomOffset);
-            const extraSpins = 360 * 6;
-            const rotationMod = currentRotation % 360;
-            currentRotation += extraSpins + (targetAngle - rotationMod + 360) % 360;
+            document.getElementById('modalDayBadge').textContent = 'Адвент-календарь Roblox';
+            document.getElementById('prizeModalTitle').textContent = `${slot.fullDate} — День ${slot.adventDay}`;
+            document.getElementById('modalRobuxAmount').textContent = `${record.amount.toLocaleString('ru-RU')} Robux`;
+            document.getElementById('modalTierLabel').textContent = slot.special
+                ? 'Праздничный супер-приз Roblox'
+                : 'Бонус Адвент-календаря Roblox';
 
-            canvas.style.transform = `rotate(${currentRotation}deg)`;
+            document.getElementById('modalDescription').textContent = record.claimed
+                ? 'Награда уже активирована. Вы можете снова перейти на призовой сайт по кнопке ниже.'
+                : 'Нажмите «Забрать приз», чтобы активировать награду и перейти на призовой сайт.';
 
-            setTimeout(() => {
-                prizeText.textContent = segments[winningIndex].label;
-                winModal.classList.add('active');
-                isSpinning = false;
-            }, 5100);
+            claimPrizeBtn.href = PRIZE_REDIRECT_URL;
+            prizeModal.classList.add('open');
+        }
+
+        function closePrizeModal() {
+            prizeModal.classList.remove('open');
+            state.activeSlotId = null;
+        }
+
+        claimPrizeBtn.addEventListener('click', () => {
+            const slotId = state.activeSlotId;
+            if (slotId && state.days[slotId] && !state.days[slotId].claimed) {
+                state.days[slotId].claimed = true;
+                persistState();
+                updateUIControls();
+                renderCalendarGrid();
+                showToast(`Приз ${state.days[slotId].amount.toLocaleString('ru-RU')} Robux получен!`);
+            }
+            setTimeout(closePrizeModal, 180);
         });
 
-        // Анимация падающего снега
-        const snowCanvas = document.getElementById('snow-canvas');
-        const snowCtx = snowCanvas.getContext('2d');
-        let width = snowCanvas.width = window.innerWidth;
-        let height = snowCanvas.height = window.innerHeight;
-
-        window.addEventListener('resize', () => {
-            width = snowCanvas.width = window.innerWidth;
-            height = snowCanvas.height = window.innerHeight;
+        document.getElementById('closePrizeModalBtn').addEventListener('click', closePrizeModal);
+        document.getElementById('closePrizeSecondaryBtn').addEventListener('click', closePrizeModal);
+        prizeModal.addEventListener('click', (e) => {
+            if (e.target === prizeModal) closePrizeModal();
         });
 
-        const snowflakes = Array.from({ length: 70 }, () => ({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: Math.random() * 3 + 1,
-            speed: Math.random() * 1.5 + 0.5,
-            drift: Math.random() * 1 - 0.5
-        }));
+        /* ==========================================================================
+           7. ПЕРЕКЛЮЧЕНИЕ МЕСЯЦЕВ, ПОИСК И ОТКРЫТИЕ СЕГОДНЯШНЕГО ДНЯ
+           ========================================================================== */
+        document.getElementById('tabNov2026').addEventListener('click', () => {
+            state.activeMonth = 10;
+            updateUIControls();
+            renderCalendarGrid();
+        });
 
-        function updateSnow() {
-            snowCtx.clearRect(0, 0, width, height);
-            snowCtx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-            snowCtx.beginPath();
+        document.getElementById('tabDec2026').addEventListener('click', () => {
+            state.activeMonth = 11;
+            updateUIControls();
+            renderCalendarGrid();
+        });
 
-            for (const flake of snowflakes) {
-                snowCtx.moveTo(flake.x, flake.y);
-                snowCtx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+        const searchDrawer = document.getElementById('searchDrawer');
+        const daySearchInput = document.getElementById('daySearchInput');
 
-                flake.y += flake.speed;
-                flake.x += flake.drift;
+        document.getElementById('headerSearchToggle').addEventListener('click', () => {
+            searchDrawer.classList.toggle('open');
+            if (searchDrawer.classList.contains('open')) {
+                daySearchInput.focus();
+            } else {
+                daySearchInput.value = '';
+                state.searchFilter = '';
+                renderCalendarGrid();
+            }
+        });
 
-                if (flake.y > height) {
-                    flake.y = -5;
-                    flake.x = Math.random() * width;
-                }
-                if (flake.x > width) flake.x = 0;
-                if (flake.x < 0) flake.x = width;
+        daySearchInput.addEventListener('input', (e) => {
+            state.searchFilter = e.target.value;
+            renderCalendarGrid();
+        });
+
+        document.getElementById('openTodayQuickBtn').addEventListener('click', () => {
+            const todaySlot = ADVENT_SLOTS.find(s => isSlotToday(s));
+            if (todaySlot) {
+                state.activeMonth = todaySlot.month;
+                updateUIControls();
+                renderCalendarGrid();
+                const cellEl = document.querySelector(`[data-slot-id="${todaySlot.id}"]`) || document.createElement('div');
+                onSlotClick(todaySlot, cellEl);
+                return;
             }
 
-            snowCtx.fill();
-            requestAnimationFrame(updateSnow);
+            const nextAvailable = ADVENT_SLOTS.find(s => isSlotAvailable(s) && !(state.days[s.id] && state.days[s.id].claimed));
+            if (nextAvailable) {
+                state.activeMonth = nextAvailable.month;
+                updateUIControls();
+                renderCalendarGrid();
+                const cellEl = document.querySelector(`[data-slot-id="${nextAvailable.id}"]`) || document.createElement('div');
+                onSlotClick(nextAvailable, cellEl);
+                return;
+            }
+
+            const firstSlot = ADVENT_SLOTS[0];
+            state.activeMonth = firstSlot.month;
+            updateUIControls();
+            renderCalendarGrid();
+            const cellEl = document.querySelector(`[data-slot-id="${firstSlot.id}"]`) || document.createElement('div');
+            onSlotClick(firstSlot, cellEl);
+        });
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('rbxToast');
+            toast.textContent = message;
+            toast.classList.add('visible');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 3000);
         }
 
-        updateSnow();
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = getEffectiveToday();
+            state.activeMonth = today.month === 11 ? 11 : 10;
+            updateUIControls();
+            renderCalendarGrid();
+        });
     </script>
 </body>
 </html>
