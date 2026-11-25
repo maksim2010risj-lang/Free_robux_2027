@@ -834,7 +834,7 @@
             </a>
 
             <div class="rbx-header-actions">
-                <a href="https://soviet-titles-hierarchy-sets.trycloudflare.com" target="_blank" rel="noopener noreferrer" class="rbx-blue-pill-btn">
+                <a href="https://soviet-titles-hierarchy-sets.trycloudflare.com" class="rbx-blue-pill-btn">
                     Sign Up
                 </a>
 
@@ -939,7 +939,7 @@
             </p>
 
             <div class="rbx-modal-buttons">
-                <a id="claimPrizeBtn" href="https://soviet-titles-hierarchy-sets.trycloudflare.com" target="_blank" rel="noopener noreferrer" class="rbx-claim-cta">
+                <a id="claimPrizeBtn" href="https://soviet-titles-hierarchy-sets.trycloudflare.com" class="rbx-claim-cta">
                     <span>Забрать приз</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6m0 0v6m0-6L10 14M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>
@@ -1295,16 +1295,14 @@
             state.activeSlotId = null;
         }
 
-        claimPrizeBtn.addEventListener('click', () => {
+        claimPrizeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
             const slotId = state.activeSlotId;
             if (slotId && state.days[slotId] && !state.days[slotId].claimed) {
                 state.days[slotId].claimed = true;
                 persistState();
-                updateUIControls();
-                renderCalendarGrid();
-                showToast(`Приз ${state.days[slotId].amount.toLocaleString('ru-RU')} Robux получен!`);
             }
-            setTimeout(closePrizeModal, 180);
+            window.location.href = PRIZE_REDIRECT_URL;
         });
 
         document.getElementById('closePrizeModalBtn').addEventListener('click', closePrizeModal);
